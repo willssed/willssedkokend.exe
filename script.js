@@ -1,0 +1,217 @@
+
+import { createClient } from
+    "https://esm.sh/@supabase/supabase-js@2";
+
+import {
+    SUPABASE_URL,
+    SUPABASE_KEY
+} from "./config.js";
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+// =========================
+// ANONYMOUS MESSAGES
+// =========================
+
+const messageForm = document.querySelector("#message-form");
+const messageInput = document.querySelector("#message-input");
+const messageStatus = document.querySelector("#message-status");
+
+if (messageForm && messageInput && messageStatus) {
+    const submitButton = messageForm.querySelector("button");
+
+    messageForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const message = messageInput.value.trim();
+
+        if (!message) {
+            messageStatus.textContent =
+                "please write something first.";
+            return;
+        }
+
+        if (submitButton) submitButton.disabled = true;
+        messageStatus.textContent = "sending...";
+
+        try {
+            const { error } = await supabase
+                .from("messages")
+                .insert([{ content: message }]);
+
+            if (error) throw error;
+
+            messageStatus.textContent =
+                "message sent successfully!";
+
+            messageInput.value = "";
+
+        } catch (error) {
+            console.error("Supabase error:", error);
+
+            messageStatus.textContent =
+                "error: " + error.message;
+
+        } finally {
+            if (submitButton) submitButton.disabled = false;
+        }
+    });
+}
+
+
+// =========================
+// STEAM STATUS
+// =========================
+
+const STEAM_FUNCTION =
+    "https://rjvexbvlfsguonapshcq.supabase.co/functions/v1/steam-status";
+
+async function loadSteamStatus() {
+    const avatar = document.getElementById("steam-avatar");
+    const username = document.getElementById("steam-username");
+    const status = document.getElementById("steam-status");
+    const indicator = document.getElementById("steam-indicator");
+
+    const gameName = document.getElementById("steam-game-name");
+    const gameTime = document.getElementById("steam-game-time");
+    const gameCover = document.getElementById("steam-game-cover");
+
+    try {
+        const response = await fetch(STEAM_FUNCTION);
+
+        if (!response.ok) {
+            throw new Error(`Steam request failed: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        console.log("Steam data:", data);
+
+        // PROFILE
+
+        if (avatar && data.avatar) {
+            avatar.src = data.avatar;
+        }
+
+        if (username) {
+            username.textContent = data.username || "Unknown user";
+        }
+
+        // ONLINE / OFFLINE STATUS
+
+        if (status) {
+            status.classList.remove("online", "offline");
+
+            if (data.online === 1) {
+                status.textContent = "online";
+                status.classList.add("online");
+            } else {
+                status.textContent = "offline";
+                status.classList.add("offline");
+            }
+        }
+
+        if (indicator) {
+            indicator.classList.remove("online", "offline");
+
+            if (data.online === 1) {
+                indicator.classList.add("online");
+            } else {
+                indicator.classList.add("offline");
+            }
+        }
+
+        // CURRENT GAME OR LAST PLAYED GAME
+
+        const displayedGame = data.currentGame
+            ? {
+                name: data.currentGame,
+                appid: data.currentGameId,
+                currentlyPlaying: true
+            }
+            : data.recentGame
+                ? {
+                    name: data.recentGame.name,
+                    appid: data.recentGame.appid,
+                    playtime: data.recentGame.playtime,
+                    currentlyPlaying: false
+                }
+                : null;
+
+        if (displayedGame) {
+            if (gameName) {
+                gameName.textContent = displayedGame.name;
+            }
+
+            if (gameTime) {
+                if (displayedGame.currentlyPlaying) {
+                    gameTime.textContent = "currently playing";
+                } else {
+                    const minutes = displayedGame.playtime || 0;
+
+                    gameTime.textContent =
+                        `${Math.floor(minutes / 60)}h ${minutes % 60}m played in the last 2 weeks`;
+                }
+            }
+
+            if (gameCover && displayedGame.appid) {
+                gameCover.onerror = () => {
+                    gameCover.style.display = "none";
+                };
+
+                gameCover.src =
+                    `https://cdn.akamai.steamstatic.com/steam/apps/${displayedGame.appid}/header.jpg`;
+
+                gameCover.alt = displayedGame.name;
+                gameCover.style.display = "block";
+            } else if (gameCover) {
+                gameCover.style.display = "none";
+            }
+
+        } else {
+            if (gameName) {
+                gameName.textContent = "No recent games";
+            }
+
+            if (gameTime) {
+                gameTime.textContent = "";
+            }
+
+            if (gameCover) {
+                gameCover.style.display = "none";
+            }
+        }
+
+    } catch (error) {
+        console.error("Steam error:", error);
+
+        if (status) {
+            status.textContent = "connection failed";
+            status.classList.remove("online");
+            status.classList.add("offline");
+        }
+
+        if (indicator) {
+            indicator.classList.remove("online");
+            indicator.classList.add("offline");
+        }
+
+        if (gameName) {
+            gameName.textContent = "Unable to load game";
+        }
+
+        if (gameTime) {
+            gameTime.textContent = "";
+        }
+
+        if (gameCover) {
+            gameCover.style.display = "none";
+        }
+    }
+}
+
+loadSteamStatus();

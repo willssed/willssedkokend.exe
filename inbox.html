@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>private_inbox.exe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="browser">
+        <header class="titlebar">
+            <span>private_inbox.exe - Microsoft Internet Explorer</span>
+            <div class="window-buttons">
+                <button>_</button>
+                <button>□</button>
+                <button>×</button>
+            </div>
+        </header>
+
+        <div class="website">
+            <header class="hero">
+                <p class="tiny-label">PRIVATE AREA / AUTHORIZED ACCESS ONLY</p>
+                <h1>message control center</h1>
+                <p class="hero-description">
+                    welcome back, administrator.
+                </p>
+            </header>
+
+            <section class="window">
+                <div class="window-heading">
+                    <span>incoming_messages.exe</span>
+                    <span>×</span>
+                </div>
+
+                <div class="window-content">
+                    <div id="login-area">
+                        <h3>ADMIN LOGIN</h3>
+
+                        <form id="login-form">
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="email"
+                                required
+                            >
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="password"
+                                required
+                            >
+
+                            <button type="submit" class="retro-button">
+                                LOG IN
+                            </button>
+
+                            <p id="login-status" class="small-text"></p>
+                        </form>
+                    </div>
+
+                    <div id="inbox-area" hidden>
+                        <div class="inbox-top">
+                            <h3>YOUR MESSAGES</h3>
+                            <button id="logout-button" class="retro-button">
+                                LOG OUT
+                            </button>
+                        </div>
+
+                        <div class="inbox-controls">
+                            <p id="inbox-status" class="small-text"></p>
+                            <button id="refresh-button" class="retro-button">
+                                REFRESH
+                            </button>
+                        </div>
+
+                        <div id="unread-count" class="small-text"></div>
+                        <div id="messages-list"></div>
+
+                        <div id="delete-modal" class="modal-overlay" hidden>
+                            <div class="delete-window">
+                                <div class="window-heading">
+                                    <span>delete_message.exe</span>
+                                    <span>×</span>
+                                </div>
+
+                                <div class="delete-content">
+                                    <div class="delete-icon">!</div>
+
+                                    <div>
+                                        <h3>ARE YOU SURE?</h3>
+                                        <p>
+                                            this message will be permanently deleted.
+                                            this action cannot be undone.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="delete-actions">
+                                    <button id="confirm-delete" class="retro-button">
+                                        DELETE
+                                    </button>
+
+                                    <button id="cancel-delete" class="retro-button">
+                                        CANCEL
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>private administrator area © 2026</p>
+            </footer>
+        </div>
+    </main>
+
+    <script type="module" src="inbox.js"></script>
+</body>
+</html>
