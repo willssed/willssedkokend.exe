@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,9 +16,9 @@
             <span>willssedkokend.exe - Microsoft Internet Explorer</span>
 
             <div class="window-buttons">
-                <button>_</button>
-                <button>□</button>
-                <button>×</button>
+                <button id="minimize-browser" type="button" title="Свернуть">_</button>
+                <button id="maximize-browser" type="button" title="Развернуть">□</button>
+                <button id="close-browser" type="button" title="Закрыть">×</button>
             </div>
         </header>
 
@@ -76,32 +75,30 @@
                         <div class="profile-layout">
 
                             <div class="avatar-frame">
-                                    <img
-                                        src="images/avatar.jpg"
-                                        alt="willssed avatar"
-                                        onerror="this.style.display='none'"
-                                        onload="this.nextElementSibling.style.display='none'"
-                                    >
+                                <img
+                                    src="images/avatar.jpg"
+                                    alt="willssed avatar"
+                                    onerror="this.style.display='none'"
+                                    onload="this.nextElementSibling.style.display='none'"
+                                >
 
-                                    <span class="avatar-placeholder">
-                                        your avatar here
-                                    </span>
-                                </div>
+                                <span class="avatar-placeholder">
+                                    your avatar here
+                                </span>
+                            </div>
 
                             <div class="profile-info">
                                 <h2>willssed</h2>
 
                                 <p>creative / sleepy / terminally online</p>
 
-                                <p>artist, programmer & programming teacher</p>
-
+                                <p>artist & programmer</p>
                             </div>
 
                         </div>
 
                     </div>
                 </article>
-
 
                 <!-- SOCIAL LINKS -->
 
@@ -120,10 +117,12 @@
 
                         <div class="social-list">
 
-                            <a href="https://t.me/willssedkokend"
-                            class="social-item"
-                            target="_blank"
-                            rel="noopener noreferrer">
+                            <a
+                                href="https://t.me/willssedkokend"
+                                class="social-item"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <span class="social-icon">✉</span>
                                 <span class="social-info">
                                     <strong>telegram</strong>
@@ -131,10 +130,12 @@
                                 <span class="social-arrow">↗</span>
                             </a>
 
-                            <a href="https://x.com/willss_ed"
-                            class="social-item"
-                            target="_blank"
-                            rel="noopener noreferrer">
+                            <a
+                                href="https://x.com/willss_ed"
+                                class="social-item"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <span class="social-icon">𝕏</span>
                                 <span class="social-info">
                                     <strong>twitter / x</strong>
@@ -142,10 +143,12 @@
                                 <span class="social-arrow">↗</span>
                             </a>
 
-                            <a href="https://www.tumblr.com/willssed"
-                            class="social-item"
-                            target="_blank"
-                            rel="noopener noreferrer">
+                            <a
+                                href="https://www.tumblr.com/willssed"
+                                class="social-item"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <span class="social-icon">t</span>
                                 <span class="social-info">
                                     <strong>tumblr</strong>
@@ -153,10 +156,12 @@
                                 <span class="social-arrow">↗</span>
                             </a>
 
-                            <a href="https://www.tiktok.com/@willssed"
-                            class="social-item"
-                            target="_blank"
-                            rel="noopener noreferrer">
+                            <a
+                                href="https://www.tiktok.com/@willssed"
+                                class="social-item"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <span class="social-icon">♪</span>
                                 <span class="social-info">
                                     <strong>tiktok</strong>
@@ -316,6 +321,65 @@
                     </div>
                 </article>
 
+                <!-- SPOTIFY -->
+
+                <article class="window spotify-window">
+
+                    <div class="window-heading">
+                        <span>spotify.exe</span>
+                        <span>×</span>
+                    </div>
+
+                    <div class="window-content">
+
+                        <div class="spotify-card">
+
+                            <div class="spotify-header">
+                                <span>SPOTIFY PROFILE</span>
+                                <span class="spotify-indicator"></span>
+                            </div>
+
+                            <div class="spotify-user">
+
+                                <div class="spotify-avatar">
+                                    ♪
+                                </div>
+
+                                <div class="spotify-user-info">
+                                    <div class="spotify-label">USER PROFILE</div>
+                                    <div class="spotify-username">willssed</div>
+                                    <div class="spotify-description">
+                                        probably listening to something.
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="spotify-current">
+
+                                <div class="spotify-label">CURRENTLY LISTENING</div>
+
+                                <div class="spotify-placeholder">
+                                    <span>♫</span>
+                                    <p>track information unavailable</p>
+                                    <small>spotify api connection not configured</small>
+                                </div>
+
+                            </div>
+
+                            <a
+                                href="https://open.spotify.com/user/316pkwwmn2fen2pt4y2fivliljrq"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="spotify-link"
+                            >
+                                OPEN SPOTIFY PROFILE ↗
+                            </a>
+
+                        </div>
+
+                    </div>
+                </article>
 
                 <!-- FAVORITE PEOPLE -->
 
@@ -391,7 +455,6 @@
                     </div>
 
                 </article>
-
 
                 <!-- ART -->
 
@@ -483,7 +546,7 @@
             </section>
 
             <!-- FOOTER -->
-            
+
             <div class="admin-access">
                 <a href="./inbox.html">
                     <span>✉</span> open private inbox
@@ -511,7 +574,44 @@
 
     </main>
 
+    <!-- TASKBAR -->
+
+    <div class="taskbar">
+
+        <button class="taskbar-start" type="button">
+            <span>▣</span> Start
+        </button>
+
+        <div class="taskbar-divider"></div>
+
+        <div class="taskbar-windows">
+            <button
+                class="taskbar-window"
+                id="taskbar-window"
+                type="button"
+            >
+                <span>🌐</span>
+                willssedkokend.exe
+            </button>
+        </div>
+
+        <div class="taskbar-spacer"></div>
+
+            <div class="taskbar-tray">
+                <span class="tray-icon" title="Internet connection">🌐</span>
+                <span class="tray-icon" title="Volume">🔊</span>
+                <span class="tray-icon" title="Background processes">⚙</span>
+
+                <div class="taskbar-clock">
+                    <span id="taskbar-clock"></span>
+                    <span id="taskbar-date"></span>
+                </div>
+            </div>
+
+        </div>
+
     <script type="module" src="script.js"></script>
+    <script type="module" src="./spotify.js"></script>
 
 </body>
 </html>

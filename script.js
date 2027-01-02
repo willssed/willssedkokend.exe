@@ -1,4 +1,3 @@
-
 import { createClient } from
     "https://esm.sh/@supabase/supabase-js@2";
 
@@ -91,8 +90,6 @@ async function loadSteamStatus() {
 
         console.log("Steam data:", data);
 
-        // PROFILE
-
         if (avatar && data.avatar) {
             avatar.src = data.avatar;
         }
@@ -100,8 +97,6 @@ async function loadSteamStatus() {
         if (username) {
             username.textContent = data.username || "Unknown user";
         }
-
-        // ONLINE / OFFLINE STATUS
 
         if (status) {
             status.classList.remove("online", "offline");
@@ -124,8 +119,6 @@ async function loadSteamStatus() {
                 indicator.classList.add("offline");
             }
         }
-
-        // CURRENT GAME OR LAST PLAYED GAME
 
         const displayedGame = data.currentGame
             ? {
@@ -215,3 +208,135 @@ async function loadSteamStatus() {
 }
 
 loadSteamStatus();
+
+
+// =========================
+// BROWSER WINDOW CONTROLS
+// =========================
+
+const browserWindow = document.querySelector(".browser");
+const windowButtons = document.querySelectorAll(".window-buttons button");
+const taskbarWindow = document.querySelector("#taskbar-window");
+const clock = document.getElementById("taskbar-clock");
+
+if (browserWindow && windowButtons.length >= 3) {
+    const [minimizeButton, maximizeButton, closeButton] = windowButtons;
+
+    function updateTaskbar() {
+        if (!taskbarWindow) return;
+
+        const isMinimized =
+            browserWindow.classList.contains("is-minimized");
+
+        const isClosed =
+            browserWindow.classList.contains("is-closed");
+
+        const isActive = !isMinimized && !isClosed;
+
+        taskbarWindow.classList.toggle(
+            "taskbar-window-active",
+            isActive
+        );
+
+        taskbarWindow.setAttribute(
+            "aria-pressed",
+            isActive ? "true" : "false"
+        );
+    }
+
+    function restoreBrowser() {
+        browserWindow.classList.remove("is-minimized", "is-closed");
+        updateTaskbar();
+    }
+
+    // MINIMIZE
+
+    minimizeButton.addEventListener("click", () => {
+        browserWindow.classList.remove("is-closed");
+        browserWindow.classList.add("is-minimized");
+
+        updateTaskbar();
+    });
+
+    // MAXIMIZE / RESTORE SIZE
+
+    maximizeButton.addEventListener("click", () => {
+        if (
+            browserWindow.classList.contains("is-minimized") ||
+            browserWindow.classList.contains("is-closed")
+        ) {
+            restoreBrowser();
+        }
+
+        const isMaximized =
+            browserWindow.classList.toggle("is-maximized");
+
+        maximizeButton.textContent = isMaximized ? "❐" : "□";
+
+        updateTaskbar();
+    });
+
+    // CLOSE
+
+    closeButton.addEventListener("click", () => {
+        browserWindow.classList.remove(
+            "is-minimized",
+            "is-maximized"
+        );
+
+        browserWindow.classList.add("is-closed");
+
+        maximizeButton.textContent = "□";
+
+        updateTaskbar();
+    });
+
+    // RESTORE / MINIMIZE FROM TASKBAR
+
+    if (taskbarWindow) {
+        taskbarWindow.addEventListener("click", () => {
+            const isHidden =
+                browserWindow.classList.contains("is-minimized") ||
+                browserWindow.classList.contains("is-closed");
+
+            if (isHidden) {
+                restoreBrowser();
+            } else {
+                browserWindow.classList.add("is-minimized");
+                updateTaskbar();
+            }
+        });
+    }
+
+    updateTaskbar();
+}
+
+
+// =========================
+// TASKBAR CLOCK
+// =========================
+
+const clock = document.getElementById("taskbar-clock");
+const date = document.getElementById("taskbar-date");
+
+function updateClock() {
+    const now = new Date();
+
+    if (clock) {
+        clock.textContent = now.toLocaleTimeString("ru-RU", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    if (date) {
+        date.textContent = now.toLocaleDateString("ru-RU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+    }
+}
+
+updateClock();
+setInterval(updateClock, 1000);

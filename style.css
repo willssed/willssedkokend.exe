@@ -9,7 +9,7 @@
 
 body {
     margin: 0;
-    padding: 35px 20px;
+    padding: 35px 20px 55px;
     background-color: #3b080f;
     background-image: radial-gradient(#8a2838 1px, transparent 1px);
     background-size: 18px 18px;
@@ -842,3 +842,361 @@ textarea {
     border-color: #555 white white #555;
 }
 
+/* =========================
+   SPOTIFY
+========================= */
+
+.spotify-window .window-content {
+    padding: 10px;
+}
+
+.spotify-card {
+    padding: 10px;
+    background: #d4d0c8;
+    border: 2px solid;
+    border-color: #fff #77736b #77736b #fff;
+    color: #242020;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+}
+
+.spotify-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 5px 7px;
+    background: #641f30;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.spotify-indicator {
+    width: 9px;
+    height: 9px;
+    background: #888;
+    border: 1px solid white;
+}
+
+.spotify-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 2px 14px;
+}
+
+.spotify-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    background: #641f30;
+    border: 2px solid;
+    border-color: #77736b white white #77736b;
+    color: #f6e8e9;
+    font-size: 32px;
+}
+
+.spotify-label {
+    margin-bottom: 6px;
+    color: #77706a;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.spotify-username {
+    color: #641f30;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.spotify-description {
+    margin-top: 4px;
+    color: #77706a;
+    font-size: 10px;
+}
+
+.spotify-current {
+    padding: 9px;
+    background: #ece9e2;
+    border: 2px solid;
+    border-color: #77736b white white #77736b;
+}
+
+.spotify-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    text-align: center;
+}
+
+.spotify-placeholder span {
+    color: #641f30;
+    font-size: 28px;
+}
+
+.spotify-placeholder p {
+    margin: 5px 0;
+    color: #641f30;
+    font-weight: bold;
+}
+
+.spotify-placeholder small {
+    color: #77706a;
+    font-size: 9px;
+}
+
+.spotify-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 9px;
+    background: #d4d0c8;
+    border: 2px solid;
+    border-color: white #77736b #77736b white;
+    color: #641f30;
+    font-size: 10px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.spotify-link:hover {
+    background: #e6d9dc;
+}
+
+.spotify-link:active {
+    border-color: #77736b white white #77736b;
+}
+
+/* =========================
+   BROWSER WINDOW CONTROLS
+========================= */
+
+.browser.is-minimized,
+.browser.is-closed {
+    display: none !important;
+}
+
+.browser.is-maximized {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+/* =========================
+   WINDOWS 98 TASKBAR
+========================= */
+
+.taskbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10001;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    height: 42px;
+    padding: 4px 6px;
+
+    background: #c0c0c0;
+    border-top: 2px solid #fff;
+    box-shadow: 0 -1px 0 #808080;
+
+    color: #000;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+.taskbar-start {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    flex: 0 0 76px;
+    height: 32px;
+    padding: 3px 8px;
+
+    background: #c0c0c0;
+    border: 2px outset #fff;
+
+    color: #000;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.taskbar-start:active {
+    border-style: inset;
+}
+
+.taskbar-divider {
+    flex: 0 0 2px;
+    height: 30px;
+    margin: 0 3px;
+
+    border-left: 1px solid #808080;
+    border-right: 1px solid #fff;
+}
+
+.taskbar-windows {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.taskbar-window {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    width: 210px;
+    max-width: 32vw;
+    height: 32px;
+    padding: 3px 9px;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    background: #c0c0c0;
+    border: 2px outset #fff;
+
+    color: #000;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+.taskbar-window span {
+    flex: 0 0 auto;
+    font-size: 15px;
+}
+
+.taskbar-window-active {
+    background: #b0b0b0;
+    border-style: inset;
+}
+
+.taskbar-window:active {
+    border-style: inset;
+}
+
+.taskbar-spacer {
+    flex: 1;
+}
+
+.taskbar-clock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 65px;
+    height: 30px;
+    padding: 5px 8px;
+
+    background: #c0c0c0;
+    border: 2px inset #fff;
+
+    color: #000;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Keep page content clear of the fixed taskbar. */
+body {
+    padding-bottom: 55px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 10px 5px 55px;
+    }
+
+    .taskbar {
+        height: 40px;
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .taskbar-start {
+        flex-basis: 65px;
+        height: 30px;
+        padding: 3px 5px;
+        font-size: 12px;
+    }
+
+    .taskbar-window {
+        width: 145px;
+        max-width: 42vw;
+        height: 30px;
+        padding: 3px 6px;
+        font-size: 10px;
+    }
+
+    .taskbar-clock {
+        flex-basis: 55px;
+        height: 28px;
+        padding: 4px;
+        font-size: 11px;
+    }
+}
+
+/* TASKBAR SYSTEM TRAY */
+
+.taskbar-tray {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 100%;
+    padding: 3px 7px;
+    margin-left: 6px;
+    border-left: 1px solid #808080;
+    box-shadow: inset 1px 0 #ffffff;
+}
+
+.tray-icon {
+    font-size: 14px;
+    cursor: default;
+    user-select: none;
+}
+
+.taskbar-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    height: 32px;
+    padding: 2px 6px;
+    border: 1px solid #808080;
+    border-top-color: #404040;
+    border-left-color: #404040;
+    background: #c0c0c0;
+    font-size: 11px;
+    line-height: 13px;
+    color: #222;
+    text-align: center;
+}
+
+#taskbar-date {
+    font-size: 10px;
+}
